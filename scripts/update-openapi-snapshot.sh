@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# Refreshes the bundled OpenAPI snapshot used for Java codegen (requires curl + jq + network).
+# Refreshes the bundled API description used for code generation (needs curl, python3 and the network).
+# prepare-spec.py is the same file as in https://github.com/WebRobot-Ltd/sdks
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="$ROOT/src/main/resources/openapi/openapi-sanitized.json"
-mkdir -p "$(dirname "$OUT")"
-"$ROOT/scripts/sanitize-openapi-for-sdk.sh" "$OUT"
-echo "Updated: $OUT"
-jq -r '"paths: " + (.paths | keys | length | tostring) + " | openapi: " + .openapi' "$OUT"
+LIVE="$(mktemp)"; trap 'rm -f "$LIVE"' EXIT
+curl -fsS https://api.webrobot.eu/api/openapi.json -o "$LIVE"
+python3 "$ROOT/scripts/prepare-spec.py" "$LIVE" "$ROOT/src/main/resources/openapi/openapi-sanitized.json"

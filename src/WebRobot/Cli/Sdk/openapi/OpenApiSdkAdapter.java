@@ -6,7 +6,7 @@ import eu.webrobot.openapi.client.api.DefaultApi;
 /**
  * Facade for the OpenAPI-generated client (Jersey-aligned REST API).
  * <p>
- * Base URL defaults to production {@code https://api.webrobot.eu}.
+ * Base URL defaults to production {@code https://api.webrobot.eu/api}.
  */
 public class OpenApiSdkAdapter {
 
@@ -14,7 +14,7 @@ public class OpenApiSdkAdapter {
     private final DefaultApi defaultApi;
 
     public OpenApiSdkAdapter() {
-        this("https://api.webrobot.eu");
+        this("https://api.webrobot.eu/api");
     }
 
     public OpenApiSdkAdapter(String basePath) {
