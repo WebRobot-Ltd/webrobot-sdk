@@ -15,7 +15,7 @@ Java 8 or later, through [JitPack](https://jitpack.io/#WebRobot-Ltd/webrobot-sdk
 <dependency>
   <groupId>com.github.WebRobot-Ltd</groupId>
   <artifactId>webrobot-sdk</artifactId>
-  <version>v2.0.0</version>
+  <version>v2.0.1</version>
 </dependency>
 ```
 
@@ -44,7 +44,7 @@ without a fixed shape are returned as `Object`.
 
 ```bash
 ./scripts/update-openapi-snapshot.sh    # optional: refresh the API description
-mvn package -DskipTests -Drevision=2.0.0
+mvn package -DskipTests -Drevision=2.0.1
 ```
 
 ## Help
