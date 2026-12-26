@@ -166,6 +166,7 @@
 
     </build>
 
+    <!-- Minimum versions without known vulnerabilities (OSV, 2026-12-25): do not lower them. -->
     <dependencies>
         <!-- https://mvnrepository.com/artifact/org.json/json -->
         <dependency>
